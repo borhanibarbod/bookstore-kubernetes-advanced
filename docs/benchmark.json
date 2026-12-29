@@ -1,0 +1,85 @@
+{
+  "environment": {
+    "date": "2026-12-30",
+    "hardware": "AMD Ryzen 9 6900HX laptop; approximately 15.3 GiB usable RAM",
+    "host": "Windows 11 Home",
+    "docker_desktop": "4.103.0",
+    "docker_engine": "29.10.2",
+    "kubernetes": "v1.36.1",
+    "cluster": "Docker Desktop kind, single control-plane node"
+  },
+  "workload": {
+    "route": "GET /books?limit=25",
+    "initial_records": 1,
+    "client": "separate in-cluster Python load Pod via ClusterIP service",
+    "synthetic_demo_records_added_after_benchmark": 8,
+    "client_timeout_seconds": 5
+  },
+  "autoscaling": {
+    "minimum_replicas": 1,
+    "maximum_replicas": 3,
+    "cpu_target_percent_of_request": 50,
+    "peak_desired_replicas": 3,
+    "peak_ready_replicas": 3
+  },
+  "results": {
+    "baseline": {
+      "elapsed_seconds": 15.01,
+      "error_percent": 0.0,
+      "errors": 0,
+      "p50_success_ms": 8.64,
+      "p95_success_ms": 73.32,
+      "requests": 8268,
+      "status_counts": {
+        "200": 8268
+      },
+      "successful": 8268,
+      "successful_requests_per_second": 550.71,
+      "workers": 12
+    },
+    "stress": {
+      "elapsed_seconds": 110.04,
+      "error_percent": 0.0,
+      "errors": 0,
+      "p50_success_ms": 33.29,
+      "p95_success_ms": 118.74,
+      "requests": 62994,
+      "status_counts": {
+        "200": 62994
+      },
+      "successful": 62994,
+      "successful_requests_per_second": 572.47,
+      "workers": 32
+    },
+    "after_scale_up": {
+      "elapsed_seconds": 15.01,
+      "error_percent": 0.0,
+      "errors": 0,
+      "p50_success_ms": 6.05,
+      "p95_success_ms": 46.31,
+      "requests": 16275,
+      "status_counts": {
+        "200": 16275
+      },
+      "successful": 16275,
+      "successful_requests_per_second": 1084.45,
+      "workers": 12
+    },
+    "rolling_restart": {
+      "elapsed_seconds": 75.05,
+      "error_percent": 0.0,
+      "errors": 0,
+      "p50_success_ms": 7.47,
+      "p95_success_ms": 83.07,
+      "requests": 51900,
+      "status_counts": {
+        "200": 51900
+      },
+      "successful": 51900,
+      "successful_requests_per_second": 691.55,
+      "workers": 12
+    }
+  },
+  "total_requests": 139437,
+  "total_errors": 0
+}

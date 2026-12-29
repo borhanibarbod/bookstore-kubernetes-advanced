@@ -1,0 +1,29 @@
+name: Test Bookstore
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build image
+        run: docker build --provenance=false -t bookstore:advanced-r2 .
+      - name: API unit tests
+        run: docker run --rm -v "${{ github.workspace }}/tests:/tests:ro" bookstore:advanced-r2 python -m unittest discover -s /tests -v
+      - name: Create test cluster
+        run: kind create cluster --name bookstore-ci --wait 180s
+      - name: Kubernetes integration and persistence tests
+        run: python3 scripts/cluster_smoke.py --context kind-bookstore-ci --load kind --cluster bookstore-ci --install-metrics-server
+      - name: Remove cluster
+        if: always()
+        run: kind delete cluster --name bookstore-ci

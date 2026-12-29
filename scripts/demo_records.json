@@ -1,0 +1,10 @@
+[
+  {"isbn":"0000000000101","title":"Applied Machine Learning","author":"Sample author","category":"AI","price":39.5,"year":2025,"page":320},
+  {"isbn":"0000000000102","title":"Cloud Systems in Practice","author":"Sample author","category":"Cloud","price":28.0,"year":2025,"page":256},
+  {"isbn":"0000000000103","title":"Building Reliable APIs","author":"Sample author","category":"Engineering","price":24.5,"year":2024,"page":240},
+  {"isbn":"0000000000104","title":"Data Pipelines by Design","author":"Sample author","category":"Data","price":34.0,"year":2026,"page":290},
+  {"isbn":"0000000000105","title":"A Guide to Kubernetes","author":"Sample author","category":"Cloud","price":42.0,"year":2025,"page":360},
+  {"isbn":"0000000000106","title":"Modern Computer Vision","author":"Sample author","category":"AI","price":36.5,"year":2024,"page":310},
+  {"isbn":"0000000000107","title":"Designing for People","author":"Sample author","category":"Design","price":22.0,"year":2025,"page":180},
+  {"isbn":"0000000000108","title":"Software Testing Essentials","author":"Sample author","category":"Engineering","price":19.5,"year":2026,"page":210}
+]
