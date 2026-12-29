@@ -34,4 +34,4 @@ The rolling update strategy uses zero maximum unavailable Pods, one surge Pod, a
 
 ## Other verification
 
-The UI was exercised in Chromium with a local in-memory test double for CRUD, validation feedback, filtering, theme persistence, delete confirmation, reduced motion and the mobile layout. The repository screenshots are from the real cluster deployment, not that test double. Kubernetes resource schemas were checked against v1.36. The CI workflow is included but GitHub-hosted execution has not yet been observed.
+The UI was exercised in Chromium with a local in-memory test double for CRUD, validation feedback, filtering, theme persistence, delete confirmation, reduced motion and the mobile layout. The repository screenshots are from the real cluster deployment, not that test double. Kubernetes resource schemas were checked against v1.36. The [GitHub-hosted CI workflow](https://github.com/borhanibarbod/bookstore-kubernetes-advanced/actions/runs/52629054192) completed successfully, including the API unit tests and Kubernetes integration and persistence tests.
