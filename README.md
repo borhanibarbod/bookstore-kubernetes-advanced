@@ -94,8 +94,6 @@ The explicit `--install-metrics-server` option can install the cluster-wide Metr
 
 This is a local engineering demo, not a production deployment. MongoDB is a single replica; monitoring data is ephemeral. There is no public ingress, TLS termination, distributed database, backup automation or production identity provider. The [GitHub Actions workflow](https://github.com/borhanibarbod/bookstore-kubernetes-advanced/actions/runs/52629054192) completed successfully on a fresh kind cluster.
 
-The course project and subsequent engineering extension are preserved as separate versions.
-
 ## License
 
 [MIT](LICENSE). Third-party dependencies are subject to their respective licenses.
