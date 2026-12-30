@@ -1,6 +1,6 @@
 # Local run guide
 
-A Flask REST API and React catalog console backed by MongoDB. The project began as a university assignment about containerized deployment. This extension demonstrates local Kubernetes operations, monitoring, scaling and repeatable HTTP load testing.
+A Flask REST API and React catalog console backed by MongoDB. The deployment demonstrates local Kubernetes operations, monitoring, scaling and repeatable HTTP load testing.
 
 ## Architecture
 
