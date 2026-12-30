@@ -95,7 +95,7 @@ Run API unit tests inside the Docker image:
 docker run --rm -v "${PWD}/tests:/tests:ro" bookstore:advanced-r2 python -m unittest discover -s /tests -v
 ```
 
-The GitHub Actions workflow builds the container, runs unit tests and launches a temporary kind cluster for integration testing. The optional `tests/browser_smoke.py` exercises the frontend against an in-memory test double (not a database integration test). To run it outside the image, build the frontend, copy `frontend/dist` into `app/static/ui`, install the Python requirements and Playwright with Chromium, and run it from the repository root with `app` in PYTHONPATH.
+The GitHub Actions workflow builds the container, runs unit tests and launches a temporary kind cluster for integration testing. CI limits the load client to 300 request starts per second across all workers to reduce short-lived connection churn on shared runners; local benchmarks remain unpaced unless `--max-rps` is specified. The HPA, persistence and rolling restart checks remain enabled, and unsuccessful requests are counted. The optional `tests/browser_smoke.py` exercises the frontend against an in-memory test double (not a database integration test). To run it outside the image, build the frontend, copy `frontend/dist` into `app/static/ui`, install the Python requirements and Playwright with Chromium, and run it from the repository root with `app` in PYTHONPATH.
 
 ## Scope and cleanup
 

@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Load client unit tests
+        run: python3 -m unittest discover -s scripts -p test_benchmark.py -v
       - name: Build image
         run: docker build --provenance=false -t bookstore:advanced-r2 .
       - name: API unit tests
@@ -23,7 +25,7 @@ jobs:
       - name: Create test cluster
         run: kind create cluster --name bookstore-ci --wait 180s
       - name: Kubernetes integration and persistence tests
-        run: python3 scripts/cluster_smoke.py --context kind-bookstore-ci --load kind --cluster bookstore-ci --install-metrics-server
+        run: python3 scripts/cluster_smoke.py --context kind-bookstore-ci --load kind --cluster bookstore-ci --install-metrics-server --max-rps 300
       - name: Remove cluster
         if: always()
         run: kind delete cluster --name bookstore-ci

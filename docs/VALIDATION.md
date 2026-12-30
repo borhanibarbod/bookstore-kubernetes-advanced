@@ -32,6 +32,10 @@ Total: 139,437 attempts, all HTTP 200. Source: recorded output from the real loc
 
 The rolling update strategy uses zero maximum unavailable Pods, one surge Pod, a preStop delay and a Gunicorn graceful shutdown timeout. No interrupted requests were observed **in this run**. Results vary with CPU allocation, network, cluster load, dataset size and request mix. This was a short, read-only workload with a small dataset; it is not evidence of production capacity, guaranteed availability or a causal autoscaling comparison. A single-node cluster cannot demonstrate node failure tolerance.
 
+## CI workload
+
+The local benchmark results above use the original unpaced workload. CI uses a bounded aggregate request rate of 300 requests per second to reduce connection churn on shared runners; CI measurements are not directly comparable with the local benchmark. An earlier unpaced CI run observed transport errors during stress and post-scale traffic despite all three API replicas being ready. Transport error types are now recorded separately, and the post-scale zero-error assertion remains enabled.
+
 ## Other verification
 
 The UI was exercised in Chromium with a local in-memory test double for CRUD, validation feedback, filtering, theme persistence, delete confirmation, reduced motion and the mobile layout. The repository screenshots are from the real cluster deployment, not that test double. Kubernetes resource schemas were checked against v1.36. The [GitHub-hosted CI workflow](https://github.com/borhanibarbod/bookstore-kubernetes-advanced/actions/runs/52629054192) completed successfully, including the API unit tests and Kubernetes integration and persistence tests.

@@ -85,7 +85,10 @@ def main():
     parser.add_argument("--cluster", default="bookstore-ci")
     parser.add_argument("--keep", action="store_true", help="Keep a successful demo namespace and save its token locally.")
     parser.add_argument("--install-metrics-server", action="store_true", help="Install metrics-server on a local kind cluster only if absent.")
+    parser.add_argument("--max-rps", type=int, help="Optional aggregate request-start rate limit for benchmark stages.")
     args = parser.parse_args()
+    if args.max_rps is not None and args.max_rps <= 0:
+        parser.error("--max-rps must be positive")
     ns = "bookstore-test-" + secrets.token_hex(4)
     token = secrets.token_urlsafe(32)
     kubectl = ["kubectl", "--context", args.context]

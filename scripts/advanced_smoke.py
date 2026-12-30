@@ -48,12 +48,15 @@ def exercise(k, kubectl, ns, args, run, require, wait_for):
         from urllib.parse import urlencode
         data = fetch("http://prometheus:9090/api/v1/query?" + urlencode({"query":expr}))
         return [float(row["value"][1]) for row in data["data"]["result"]]
+    def rate_args():
+        return ["--max-rps", str(args.max_rps)] if args.max_rps is not None else []
+
     def bench(duration, workers):
-        raw = k("exec","-i","load-client","--","python","-","--url",URL,"--duration",str(duration),"--workers",str(workers),input_text=BENCH,capture=True)
+        raw = k("exec","-i","load-client","--","python","-","--url",URL,"--duration",str(duration),"--workers",str(workers),*rate_args(),input_text=BENCH,capture=True)
         return json.loads(raw)
     def background(duration, workers):
         return subprocess.Popen([*kubectl,"-n",ns,"exec","-i","load-client","--","python","-","--url",URL,
-                                 "--duration",str(duration),"--workers",str(workers)],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
+                                 "--duration",str(duration),"--workers",str(workers),*rate_args()],stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
     def begin(duration, workers):
         p = background(duration, workers)
         p.stdin.write(BENCH)
